@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile Game Analytics · Abhimanyu Arya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Where should a puzzle game make players stop? A case study on public data from two mobile games.">
+<meta property="og:title" content="Mobile Game Analytics · Abhimanyu Arya">
+<meta property="og:description" content="Where should a puzzle game make players stop? A case study on public data from two mobile games.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.800" d="M2 20.500 8 5l6 15.500M4.500 15h7M18 20.500 24 5l6 15.500M20.500 15h7"/><path fill="none" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round" d="M3.500 27q3.100-3.500 6.200 0t6.200 0 6.200 0 6.200 0"/></svg><span><b>Abhimanyu Arya</b><span class="label">Back end / ML</span></span></a>
+<nav aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#about"><small>02</small>About</a><a class="wide" href="/#background"><small>03</small>Background</a><a class="cta" href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="back" href="/#work"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> All work</a>
+<div class="lead"><p class="label"><span><b>Project 04</b> / Data analysis</span><span>Case study</span></p>
+<h1>Mobile Game Analytics</h1>
+<div class="sum"><p class="say">Where should a puzzle game make players stop? A case study on public data from two mobile games.</p>
+<dl class="facts"><div><dt class="label">My part</dt><dd>Sole analyst</dd></div><div><dt class="label">Built with</dt><dd>Python, SQL, BigQuery, Tableau</dd></div></dl>
+<div class="acts"><a href="https://public.tableau.com/views/mobile_game_analytics_17909327596770/Progressionfunnel">Tableau dashboard <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a href="https://github.com/Magnus0320/mobile-game-analytics">Source code <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div></div></div>
+<div class="bleed"><div class="panel p-ga">
+<div class="bar"><span class="label">Build 04</span><div class="tog" role="group" aria-label="Mobile Game Analytics: choose a view"><button type="button" aria-pressed="true">The gate test</button><button type="button" aria-pressed="false">The level funnel</button></div></div>
+<div class="views"><div class="view"><div class="gate"><p class="num">−0.82</p><p>percentage points of one-week retention after moving the gate from level 30 to level 40</p>
+<svg class="dia" viewBox="0 0 360 96" role="img" aria-label="95 percent interval from minus 1.34 to minus 0.31. No change, at zero, lies outside it."><path d="M0 62H360M90 62v6M180 62v6" stroke="currentColor" stroke-width="1.500"/><path d="M270 8v60" stroke="currentColor" stroke-width="3"/><path d="M28.800 30H214.200M28.800 19v22M214.200 19v22" stroke="var(--k)" stroke-width="5"/><circle cx="122.400" cy="30" r="10" fill="var(--k)"/><g font-size="14" fill="currentColor" text-anchor="middle"><text x="90" y="86">−1.0</text><text x="180" y="86">−0.5</text><text x="270" y="86" font-weight="650">No change</text></g></svg><p class="fine">The bar is the 95% interval, −1.34 to −0.31.</p></div></div><div class="view" inert><p class="cap">How far players got in the second game’s quick-play levels</p><ol class="fun"><li style="--w:100%"><b>10,166</b><span>started a level</span></li><li style="--w:80.1%"><b>8,145</b><span>finished an attempt</span></li><li style="--w:55.8%"><b>5,672</b><span>completed a level</span></li></ol><p class="fine">Players in a public sample of the game’s events.</p></div></div>
+<div class="foot"><span>90,189 players in the A/B test</span><span>Case study</span></div>
+</div></div>
+<div class="notes"><nav class="toc" aria-label="On this page"><p class="label">Build notes</p><a href="#the-problem">The problem</a><a href="#what-i-built">What I built</a><a href="#decisions">Decisions</a><a href="#where-it-stands">Where it stands</a></nav>
+<div><section class="part" id="the-problem"><h2>The problem</h2><p>Puzzle games make players stop at gates to pace them. Put a gate in the wrong place and people don’t come back. Public data from one game’s A/B test made it possible to compare two positions.</p></section><section class="part" id="what-i-built"><h2>What I built</h2><p>An analysis of that A/B test, with 90,189 players, and two studies of a second game: how many players return after installing, and how many finish the levels they start.</p></section><section class="part" id="decisions"><h2>Decisions</h2><ol class="ds"><li><h4>The rule came before the data</h4><p>I wrote down the success metric and the decision rule first. I also checked the two groups for an uneven split before reading any result.</p></li><li><h4>Say who is missing</h4><p>Most users in the second game had no recorded install. I left them out of the retention figures and stated which way that biases the numbers.</p></li><li><h4>Drop the question the data can’t answer</h4><p>I also wanted to look at revenue. The sample held only 27 purchases, below the minimum I had set beforehand, so the report says revenue can’t be answered.</p></li></ol></section><section class="part" id="where-it-stands"><h2>Where it stands</h2><p>Finished. My recommendation was to keep the gate at level 30: at level 40, 18.2% of players came back after a week, against 19.0%.</p></section></div></div></div>
+<a class="next" href="/projects/handlink/"><span class="wrap" style="display:block"><span class="label">Next project</span><strong>HandLink <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></strong></span></a>
+</main>
+</body>
+</html>

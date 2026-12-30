@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Mining Helmet · Abhimanyu Arya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A capstone helmet that warns miners about dangerous air. I own the machine learning in a team of four.">
+<meta property="og:title" content="Smart Mining Helmet · Abhimanyu Arya">
+<meta property="og:description" content="A capstone helmet that warns miners about dangerous air. I own the machine learning in a team of four.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.800" d="M2 20.500 8 5l6 15.500M4.500 15h7M18 20.500 24 5l6 15.500M20.500 15h7"/><path fill="none" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round" d="M3.500 27q3.100-3.500 6.200 0t6.200 0 6.200 0 6.200 0"/></svg><span><b>Abhimanyu Arya</b><span class="label">Back end / ML</span></span></a>
+<nav aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#about"><small>02</small>About</a><a class="wide" href="/#background"><small>03</small>Background</a><a class="cta" href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="back" href="/#work"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> All work</a>
+<div class="lead"><p class="label"><span><b>Project 02</b> / Machine learning</span><span>Team capstone</span></p>
+<h1>Smart Mining Helmet</h1>
+<div class="sum"><p class="say">A capstone helmet that warns miners about dangerous air. I own the machine learning in a team of four.</p>
+<dl class="facts"><div><dt class="label">My part</dt><dd>Machine learning, team of four</dd></div><div><dt class="label">Built with</dt><dd>Python, scikit-learn, TensorFlow</dd></div></dl>
+<div class="acts"><a href="https://github.com/Magnus0320/smart-helmet-ml">Source code <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div></div></div>
+<div class="bleed"><div class="panel p-hm">
+<div class="bar"><span class="label">Build 02</span><div class="tog" role="group" aria-label="Smart Mining Helmet: choose a view"><button type="button" aria-pressed="true">What I ruled out</button><button type="button" aria-pressed="false">How it works</button></div></div>
+<div class="views"><div class="view"><p class="cap">Why did the first network stop saying “safe”?</p><ol class="checks"><li><b>A bug in the pipeline</b><span>Without drift, it scored well.</span></li><li><b>Mismatched inputs</b><span>Identical in every run.</span></li><li><b>The normalisation layers</b><span>Changing them recovered nothing.</span></li><li><b>A different mix of classes</b><span>Real, but a small part of the gap.</span></li><li class="hit"><b>Training data that never drifted</b><span>This was it.</span></li></ol></div><div class="view" inert><ol class="flow"><li><b>Helmet</b><span>Gas sensors send readings. Fixed alarm rules run on the helmet itself.</span></li><li><b>Server</b><span>Collects the last ten complete readings. Fewer than ten, and no label is given.</span></li><li><b>Model</b><span>A gradient boosted tree answers safe, methane risk or combined hazard.</span></li><li><b>Dashboard</b><span>Shows the more serious of the model’s answer and the fixed rules.</span></li></ol></div></div>
+<div class="foot"><span>Trained and tested on simulated readings</span><span>Team capstone</span></div>
+</div></div>
+<div class="notes"><nav class="toc" aria-label="On this page"><p class="label">Build notes</p><a href="#the-problem">The problem</a><a href="#what-i-built">What I built</a><a href="#decisions">Decisions</a><a href="#where-it-stands">Where it stands</a></nav>
+<div><section class="part" id="the-problem"><h2>The problem</h2><p>Air underground can turn dangerous slowly, and low-cost gas sensors drift, so a reading can be wrong without looking wrong. The question I owned was whether a trained model could spot danger better than fixed alarm limits.</p></section><section class="part" id="what-i-built"><h2>What I built</h2><p>The simulated sensor data, the tests that add drift to it, the models, and the service that hands the dashboard a label.</p></section><section class="part" id="decisions"><h2>Decisions</h2><ol class="ds"><li><h4>Find the cause before changing anything</h4><p>Once sensors drifted, the first neural network almost never answered “safe”. I ruled out four likely causes one at a time. The real one was the training data, which had never drifted. Adding drift made “safe” answers far more common.</p></li><li><h4>Report the model that lost</h4><p>The small neural network meant for the helmet’s chip did not beat the fixed rules, and the report says so. A gradient boosted tree did, in all five runs: macro-F1 0.664 on average, against 0.513 for the rules. As it stands it doesn’t fit on the chip, so it runs on the dashboard’s server.</p></li><li><h4>The model can raise an alarm, never silence one</h4><p>Fixed rules run beside the model, and the more serious answer wins. Until it has ten complete readings the model gives no label at all, because a guess could be mistaken for safe air.</p></li></ol></section><section class="part" id="where-it-stands"><h2>Where it stands</h2><p>Everything so far was trained and tested on simulated readings. The scores show how the methods compare, not how the helmet would perform underground.</p></section></div></div></div>
+<a class="next" href="/projects/tripartite/"><span class="wrap" style="display:block"><span class="label">Next project</span><strong>Tripartite <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></strong></span></a>
+</main>
+</body>
+</html>

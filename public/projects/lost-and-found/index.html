@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lost and Found · Abhimanyu Arya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A web app for my campus where students report lost items, search what has been found, and claim what is theirs.">
+<meta property="og:title" content="Lost and Found · Abhimanyu Arya">
+<meta property="og:description" content="A web app for my campus where students report lost items, search what has been found, and claim what is theirs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.800" d="M2 20.500 8 5l6 15.500M4.500 15h7M18 20.500 24 5l6 15.500M20.500 15h7"/><path fill="none" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round" d="M3.500 27q3.100-3.500 6.200 0t6.200 0 6.200 0 6.200 0"/></svg><span><b>Abhimanyu Arya</b><span class="label">Back end / ML</span></span></a>
+<nav aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#about"><small>02</small>About</a><a class="wide" href="/#background"><small>03</small>Background</a><a class="cta" href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="back" href="/#work"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> All work</a>
+<div class="lead"><p class="label"><span><b>Project 01</b> / Web application</span><span>Personal project</span></p>
+<h1>Lost and Found</h1>
+<div class="sum"><p class="say">A web app for my campus where students report lost items, search what has been found, and claim what is theirs.</p>
+<dl class="facts"><div><dt class="label">My part</dt><dd>Sole developer</dd></div><div><dt class="label">Built with</dt><dd>Python, FastAPI, PostgreSQL, Docker, AWS</dd></div></dl>
+<div class="acts"><a href="https://campus-lostfound.duckdns.org">Live app <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a href="https://github.com/Magnus0320/Lost-and-Found-Management-System">Source code <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div></div></div>
+<div class="bleed"><div class="panel p-lf">
+<div class="bar"><span class="label">Build 01</span><div class="tog" role="group" aria-label="Lost and Found: choose a view"><button type="button" aria-pressed="true">Screen</button><button type="button" aria-pressed="false">How it works</button></div></div>
+<div class="views"><div class="view"><a class="shot" href="https://campus-lostfound.duckdns.org"><span>campus-lostfound.duckdns.org <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span><img src="/assets/lost-and-found.jpg" width="1264" height="842" alt="The Lost and Found home page, with search filters and a log of found items such as a laptop charger, a lunch box and a water bottle."></a></div><div class="view" inert><ol class="flow"><li><b>Browser</b><span>Plain web pages: report, search, claim.</span></li><li><b>Caddy</b><span>Handles HTTPS. The only part open to the internet.</span></li><li><b>FastAPI</b><span>Checks who is asking and every request’s shape, then applies the rules.</span></li><li><b>PostgreSQL</b><span>Finds similar wording, and refuses a second approved claim.</span></li></ol></div></div>
+<div class="foot"><span>The live app, filled with demo items</span><span>Personal project</span></div>
+</div></div>
+<div class="notes"><nav class="toc" aria-label="On this page"><p class="label">Build notes</p><a href="#the-problem">The problem</a><a href="#what-i-built">What I built</a><a href="#decisions">Decisions</a><a href="#where-it-stands">Where it stands</a></nav>
+<div><section class="part" id="the-problem"><h2>The problem</h2><p>When something is lost on campus, the finder and the owner have no shared place to meet. Once they do meet, the finder still needs a way to check that the right person is asking.</p></section><section class="part" id="what-i-built"><h2>What I built</h2><p>A web app where students report lost or found items, search listings, and claim an item by describing proof of ownership. The person who reported it approves or rejects each claim, and contact details are shared only after approval. It also suggests likely matches between lost and found reports by comparing how they are worded. I took it from design to launch on my own.</p></section><section class="part" id="decisions"><h2>Decisions</h2><ol class="ds"><li><h4>The database gets the last word</h4><p>Decisions on one item run one after the other, so two approvals at the same moment can’t both succeed. Behind that, the database has its own rule: one approved claim per item. If my code is ever wrong, the second approval is still refused.</p></li><li><h4>Search was measured, not assumed</h4><p>I loaded 400,000 rows and looked at how the database ran each search. A distinctive word uses the index and comes back in about 3 ms. A very common word skips the index and takes about 150 ms, because reading the whole table is the better plan there.</p></li><li><h4>Tests guard the structure</h4><p>Request handling, business rules and database access live in separate layers, and a test fails the build if one reaches past another. I broke that rule on purpose once, to confirm the test catches it.</p></li></ol></section><section class="part" id="where-it-stands"><h2>Where it stands</h2><p>Live on AWS and filled with demo items. Every change to the main branch runs 161 tests and a browser test of the full user flow.</p></section></div></div></div>
+<a class="next" href="/projects/mining-helmet/"><span class="wrap" style="display:block"><span class="label">Next project</span><strong>Smart Mining Helmet <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></strong></span></a>
+</main>
+</body>
+</html>

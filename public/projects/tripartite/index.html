@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tripartite · Abhimanyu Arya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An AI travel planner that turns a budget, dates and other limits into a day-by-day plan, using a language model on my own laptop.">
+<meta property="og:title" content="Tripartite · Abhimanyu Arya">
+<meta property="og:description" content="An AI travel planner that turns a budget, dates and other limits into a day-by-day plan, using a language model on my own laptop.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.800" d="M2 20.500 8 5l6 15.500M4.500 15h7M18 20.500 24 5l6 15.500M20.500 15h7"/><path fill="none" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round" d="M3.500 27q3.100-3.500 6.200 0t6.200 0 6.200 0 6.200 0"/></svg><span><b>Abhimanyu Arya</b><span class="label">Back end / ML</span></span></a>
+<nav aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#about"><small>02</small>About</a><a class="wide" href="/#background"><small>03</small>Background</a><a class="cta" href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><a class="back" href="/#work"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> All work</a>
+<div class="lead"><p class="label"><span><b>Project 03</b> / AI application</span><span>Personal project</span></p>
+<h1>Tripartite</h1>
+<div class="sum"><p class="say">An AI travel planner that turns a budget, dates and other limits into a day-by-day plan, using a language model on my own laptop.</p>
+<dl class="facts"><div><dt class="label">My part</dt><dd>Sole developer</dd></div><div><dt class="label">Built with</dt><dd>Python, FastAPI, Ollama, GitHub Actions</dd></div></dl>
+<div class="acts"><a href="https://github.com/Magnus0320/Tripartite">Source code <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div></div></div>
+<div class="bleed"><div class="panel p-tr">
+<div class="bar"><span class="label">Build 03</span><div class="tog" role="group" aria-label="Tripartite: choose a view"><button type="button" aria-pressed="true">The answer guard</button><button type="button" aria-pressed="false">How it works</button></div></div>
+<div class="views"><div class="view"><svg class="dia" viewBox="0 0 360 330" role="img" aria-label="The trip request goes to the planner, the parser and then the grader. The answers go only to the grader and are blocked from the planner.">
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M88 58v30M88 142v30M88 226v30"/><path d="m82 80 6 8 6-8M82 164l6 8 6-8M82 248l6 8 6-8"/><rect x="4" y="4" width="168" height="54"/><rect x="4" y="88" width="168" height="54"/><rect x="4" y="172" width="168" height="54"/><rect x="4" y="256" width="168" height="54"/></g>
+<g fill="none" stroke="var(--k)" stroke-width="2.500"><rect x="216" y="4" width="140" height="54"/><path d="M286 58v225h-112"/><path d="m183 276-9 7 9 7"/><path d="M286 115h-80" stroke-dasharray="6 6"/><path d="m190 106 18 18m0-18-18 18" stroke-width="4.500"/></g>
+<g fill="currentColor" font-size="16" font-weight="650"><text x="18" y="37">Trip request</text><text x="18" y="121">Planner</text><text x="18" y="205">Parser</text><text x="18" y="289">Official grader</text><text x="230" y="37">The answers</text></g>
+<g fill="currentColor" font-size="14"><text x="190" y="146">Build fails</text><text x="190" y="164">if they leak</text></g></svg></div><div class="view" inert><ol class="flow"><li><b>Request</b><span>Where, when, how many people, and the budget.</span></li><li><b>Planner</b><span>An open language model on my laptop writes the plan as text.</span></li><li><b>Parser</b><span>Turns the text into days and meals. It never fills in what is missing.</span></li><li><b>Grader</b><span>The public benchmark’s own grader, left unmodified, scores the plan.</span></li></ol></div></div>
+<div class="foot"><span>Graded by TravelPlanner, a public benchmark</span><span>Personal project</span></div>
+</div></div>
+<div class="notes"><nav class="toc" aria-label="On this page"><p class="label">Build notes</p><a href="#the-problem">The problem</a><a href="#what-i-built">What I built</a><a href="#decisions">Decisions</a><a href="#where-it-stands">Where it stands</a></nav>
+<div><section class="part" id="the-problem"><h2>The problem</h2><p>A trip has limits that pull against each other: money, dates, distance and what you want to do. A language model can write a plan that reads well and still breaks them.</p></section><section class="part" id="what-i-built"><h2>What I built</h2><p>A planner that writes a day-by-day plan with an open language model, and has every plan graded by TravelPlanner, a public benchmark. A web page starts a run, shows its progress live and lists past runs.</p></section><section class="part" id="decisions"><h2>Decisions</h2><ol class="ds"><li><h4>The planner must never see the answers</h4><p>The grading data sits next to the trip requests, so a leak would be easy and quiet. A test plants marker text in it and fails the build if any reaches the model.</p></li><li><h4>Never tidy up the model’s answer</h4><p>The code that reads the model’s reply doesn’t fill in a missing day. An unfinished plan is graded as unfinished.</p></li><li><h4>Every run can be repeated</h4><p>The versions of the model, data and grader are fixed, and every model call is logged. A run that crashes partway picks up with only the missing cases.</p></li></ol></section><section class="part" id="where-it-stands"><h2>Where it stands</h2><p>Today a single planner writes each plan. Next, agents that each care about one thing, budget, logistics or experience, will debate the plan before agreeing on it. The single planner sets the score they have to beat.</p></section></div></div></div>
+<a class="next" href="/projects/mobile-game-analytics/"><span class="wrap" style="display:block"><span class="label">Next project</span><strong>Mobile Game Analytics <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></strong></span></a>
+</main>
+</body>
+</html>
