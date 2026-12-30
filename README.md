@@ -21,8 +21,8 @@ Then open http://localhost:4173.
 
 ## Deploy
 
-The site is hosted on Cloudflare Pages. `wrangler.toml` holds the project name and folder.
+The site is hosted on Cloudflare Workers as static files. `wrangler.toml` holds the project name and folder.
 
 ```bash
-npx wrangler pages deploy
+npx wrangler deploy
 ```
