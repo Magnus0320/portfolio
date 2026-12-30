@@ -1,40 +1,55 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// Pool chart. s = steady sensors, d = drifting sensors
+// Top figure: follow one request through Lost and Found
 const fig = $('.fig');
 if (fig) {
-  const lines = {
-    s: 'With steady sensors my model is close to perfect. That alone proves very little.',
-    d: 'Once the gas sensors drift, both lose ground. My model stays ahead in all five runs.',
+  const shared = ['browser', '.w1', 'caddy', '.w2', 'router', '.w3', 'service', '.w4', 'repo', '.w5'];
+  const asks = {
+    claim: {
+      route: 'POST /claims/7/decision',
+      path: ['.w6', '.w7', '.w8', 'one'],
+      say: 'If my code ever let a second approval through, the database would refuse it.',
+      more: 'Approving a claim shares someone’s contact details, so one approval per item is a rule in the database itself.',
+    },
+    search: {
+      route: 'GET /items?q=calculator',
+      path: ['.w6', '.w9', 'words'],
+      say: 'A distinctive word comes back in about 3 ms, measured on 400,000 test rows.',
+      more: 'A very common word skips the index and takes about 150 ms, because reading the whole table is the better plan there.',
+    },
+    report: {
+      route: 'POST /items',
+      path: ['.w10', 'status'],
+      say: 'Every report is checked before it reaches the database.',
+      more: 'After that, an item can only be in one of a fixed set of stages, from reported to closed.',
+    },
   };
-  const say = $('#say');
-  let touched = false;
 
-  const show = (mode) => {
-    for (const run of $$('.run', fig)) {
-      const score = +run.dataset[mode];
-      run.style.setProperty('--v', score);
-      $('i', run).textContent = score.toFixed(score > .99 ? 3 : 2);
-    }
-    for (const b of $$('.tabs button', fig)) b.setAttribute('aria-pressed', b.dataset.m === mode);
-    say.textContent = lines[mode];
+  const follow = (name) => {
+    const ask = asks[name];
+    for (const el of $$('.on', fig)) el.classList.remove('on', 'last');
+    void fig.offsetWidth; // restart the wires from empty
+    const steps = [...shared, ...ask.path];
+    steps.forEach((step, i) => {
+      const el = $(step[0] === '.' ? step : `[data-n=${step}]`, fig);
+      el.style.setProperty('--t', `${i * .13}s`);
+      el.classList.add('on');
+      if (i === steps.length - 1) el.classList.add('last');
+    });
+    for (const b of $$('.tabs button', fig)) b.setAttribute('aria-pressed', b.dataset.ask === name);
+    $('#route').textContent = ask.route;
+    $('#say').textContent = ask.say;
+    $('#more').textContent = ask.more;
   };
 
   for (const b of $$('.tabs button', fig)) {
     b.addEventListener('click', () => {
-      touched = true;
-      say.setAttribute('aria-live', 'polite');
-      show(b.dataset.m);
+      $('.fig-say', fig).setAttribute('aria-live', 'polite');
+      follow(b.dataset.ask);
     });
   }
-
-  // Opening swim: steady first, then the drift that separates them
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const run of $$('.run', fig)) run.style.setProperty('--v', .32);
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (!touched) show('s'); }));
-    setTimeout(() => { if (!touched) show('d'); }, 4200);
-  }
+  follow('claim');
 }
 
 // Two views per project panel

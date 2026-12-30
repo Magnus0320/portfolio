@@ -21,10 +21,6 @@
 <nav aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#about"><small>02</small>About</a><a class="wide" href="/#background"><small>03</small>Background</a><a class="cta" href="/#contact">Contact</a></nav>
 </div></header>
 <main id="main">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sw" viewBox="0 0 62 28">
-<path d="M1 11q5-4 9-1M0 15q5-1 9 0M2 19q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
-<path d="M9 12.200 24 11M9 16.200 24 17" stroke="#c98d66" stroke-width="3.400" stroke-linecap="round"/><path d="M22 9.600q12-3 17-1.600 3 1 3 6t-3 6q-5 1.400-17-1.600z" fill="#c98d66"/><path d="M21 9.800q4-.8 7-1v10.400q-3-.2-7-1z" fill="#122a38"/>
-<path d="M39 9q7-4 21.500-2.500M39 19.500q-5 5-13 4.500" fill="none" stroke="#c98d66" stroke-width="3.200" stroke-linecap="round"/><circle cx="46" cy="14" r="5.200" fill="currentColor"/></symbol></defs></svg>
 <section class="wrap hero">
 <div>
 <p class="label">Electrical and Computer Engineering<br>Thapar Institute, Patiala</p>
@@ -33,20 +29,15 @@
 <p class="who">Final-year student, looking for software and machine learning roles from 2027.</p>
 <div class="acts"><a class="btn" href="#work">See the work <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg></a><a href="/AbhimanyuArya_Resume.pdf" download>Résumé <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg></a><a href="https://www.linkedin.com/in/abhimanyu-arya-53533b2b3">LinkedIn <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a href="https://github.com/Magnus0320">GitHub <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a></div>
 </div>
-<div class="fig">
-<div class="fig-head"><span class="label">Fig. 01 / Five test runs</span><span class="key"><span class="t">My model</span><span>Fixed rules</span></span></div>
-<div class="pool"><div class="nums" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-<div class="lanes" role="img" aria-label="Pool chart of five test runs. With drifting sensors, my model scores 0.70, 0.65, 0.69, 0.69 and 0.59, and fixed rules score 0.51, 0.52, 0.50, 0.52 and 0.53. The far wall is a perfect score.">
-<div class="lane"><div class="run t" data-s="0.9978" data-d="0.6964" style="--v:0.6964"><svg><use href="#sw"/></svg><i>0.70</i></div><div class="run r" data-s="0.7988" data-d="0.5052" style="--v:0.5052"><svg><use href="#sw"/></svg><i>0.51</i></div></div>
-<div class="lane"><div class="run t" data-s="0.9978" data-d="0.6511" style="--v:0.6511"><svg><use href="#sw"/></svg><i>0.65</i></div><div class="run r" data-s="0.7765" data-d="0.5188" style="--v:0.5188"><svg><use href="#sw"/></svg><i>0.52</i></div></div>
-<div class="lane"><div class="run t" data-s="0.9988" data-d="0.6919" style="--v:0.6919"><svg><use href="#sw"/></svg><i>0.69</i></div><div class="run r" data-s="0.7881" data-d="0.4954" style="--v:0.4954"><svg><use href="#sw"/></svg><i>0.50</i></div></div>
-<div class="lane"><div class="run t" data-s="0.9978" data-d="0.6916" style="--v:0.6916"><svg><use href="#sw"/></svg><i>0.69</i></div><div class="run r" data-s="0.7864" data-d="0.5204" style="--v:0.5204"><svg><use href="#sw"/></svg><i>0.52</i></div></div>
-<div class="lane"><div class="run t" data-s="0.9956" data-d="0.5909" style="--v:0.5909"><svg><use href="#sw"/></svg><i>0.59</i></div><div class="run r" data-s="0.7752" data-d="0.5264" style="--v:0.5264"><svg><use href="#sw"/></svg><i>0.53</i></div></div>
-</div><div class="end" aria-hidden="true"><span>Perfect score</span></div></div>
-<div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
-<div class="tabs" role="group" aria-label="Sensors in the test"><button type="button" data-m="s" aria-pressed="false">Steady sensors</button><button type="button" data-m="d" aria-pressed="true">Drifting sensors</button></div>
-<div class="fig-say"><p id="say">Once the gas sensors drift, both lose ground. My model stays ahead in all five runs.</p><small>A gradient boosted tree against fixed alarm rules, scored by macro-F1 on simulated data.</small></div>
-<a class="fig-foot" href="/projects/mining-helmet/">From the Smart Mining Helmet <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+<div class="fig" data-ask="claim">
+<div class="fig-head"><span class="label">Fig. 01 / Inside Lost and Found</span><code id="route">POST /claims/7/decision</code></div>
+<div class="map" role="img" aria-label="System map. A browser request reaches Caddy, then three layers of a FastAPI app: routers, services and repositories. The last layer talks to PostgreSQL. Everything after the browser runs on one AWS server.">
+<div class="box b-srv"><span>One AWS server</span></div><div class="box b-api"><span>FastAPI</span></div><div class="box b-db"><span>PostgreSQL</span></div>
+<i class="wire w1"></i><i class="wire w2"></i><i class="wire w3"></i><i class="wire w4"></i><i class="wire w5"></i><i class="wire w6"></i><i class="wire w7"></i><i class="wire w8"></i><i class="wire w9"></i><i class="wire w10"></i><div class="node n-br" data-n="browser"><b>Browser</b></div><div class="node n-ca" data-n="caddy"><b>Caddy</b><span>HTTPS</span></div><div class="node n-l1" data-n="router"><b>Routers</b><span>check the request</span></div><div class="node n-l2" data-n="service"><b>Services</b><span>apply the rules</span></div><div class="node n-l3" data-n="repo"><b>Repositories</b><span>read and write</span></div><div class="node n-d1" data-n="one"><b>Claims</b><span>one approval</span></div><div class="node n-d2" data-n="words"><b>Word index</b><span>fast search</span></div><div class="node n-d3" data-n="status"><b>Items</b><span>fixed stages</span></div>
+</div>
+<div class="tabs" role="group" aria-label="Choose a request to follow"><button type="button" data-ask="claim" aria-pressed="true">Approve claim</button><button type="button" data-ask="search" aria-pressed="false">Search items</button><button type="button" data-ask="report" aria-pressed="false">Report item</button></div>
+<div class="fig-say"><p id="say">If my code ever let a second approval through, the database would refuse it.</p><small id="more">Approving a claim shares someone’s contact details, so one approval per item is a rule in the database itself.</small></div>
+<a class="fig-foot" href="/projects/lost-and-found/">Read how Lost and Found was built <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
 </div>
 </section>
 
@@ -134,7 +125,7 @@
 <div class="head"><p class="label"><b>02 /</b> About</p><h2>I build it. <em>Then I find out if it works.</em></h2></div>
 <div class="inset">
 <div class="pair"><p class="say">I lean towards machine learning, with <span style="white-space:nowrap">back-end</span> engineering a close second.</p>
-<div><p>In both, the part I care about is finding out whether a thing works before I say it does.</p><p>I also swim, which is why the chart at the top is a pool.</p>
+<div><p>In both, the part I care about is finding out whether a thing works before I say it does.</p><p>Outside of work I swim, and I’ve competed at state level for Haryana.</p>
 <p class="btnrow"><a class="go" href="/AbhimanyuArya_Resume.pdf" download>Download my résumé <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg></a></p></div></div>
 <dl class="table">
 <div><dt class="label">Languages</dt><dd>Python, SQL, C++, C, JavaScript</dd></div>
